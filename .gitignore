@@ -1,0 +1,7 @@
+node_modules/
+tests/out/*.png
+tests/out/behavior.json
+.DS_Store
+.dev.vars
+.wrangler/
+dist/

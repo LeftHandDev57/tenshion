@@ -1,0 +1,11 @@
+{
+  "name": "tenshion",
+  "account_id": "bd9289625d5d3d62591c36e5ebe49055",
+  "routes": [{ "pattern": "tenshion.lefthanddev.com", "custom_domain": true }],
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-25",
+  "assets": { "directory": "dist/site", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tenshion", "database_id": "c0dac202-1446-42bc-9eef-84727447ae5b", "migrations_dir": "migrations" }
+  ]
+}

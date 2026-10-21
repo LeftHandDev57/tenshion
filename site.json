@@ -1,0 +1,13 @@
+{
+  "_comment": "Where the landing page sends people. 'static' is for a self-hosted folder (dist/site). 'artifact' is for the claude.ai published pages. Edit the artifact URLs if you republish under new links.",
+  "static": {
+    "test": "test.html",
+    "viewer": "viewer.html",
+    "shareNote": "Send students this link."
+  },
+  "artifact": {
+    "test": "https://claude.ai/artifact/EJQXKkCuHrmcjMp6XepR3b",
+    "viewer": "https://claude.ai/artifact/XQjLgha7J31n6eTkcovrju",
+    "shareNote": "Share the test with students from its Share menu."
+  }
+}

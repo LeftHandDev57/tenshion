@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start diagnostic: printable booklet</title>
+<style>
+@page { size: letter; margin: 0.6in 0.65in; }
+:root { --ink: #111; --muted: #555; --rule: #999; --faint: #d9d9d9; --paper: #E6E4DF; }
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 11.5pt/1.45 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
+.sheet { max-width: 7.6in; margin: 16px auto; background: #fff; padding: 0.5in 0.6in; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+h1 { font: 700 22pt/1.15 Charter, Georgia, serif; margin: 0 0 6pt; }
+h2 { font: 700 15pt/1.2 Charter, Georgia, serif; margin: 0 0 4pt; }
+.ui { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.small { font: 9.5pt/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--muted); }
+
+/* controls (screen only) */
+.ctl { max-width: 7.6in; margin: 14px auto 0; padding: 12px 16px; background: #fff; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,.18); font: 14px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.ctl .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 8px; }
+.ctl select, .ctl button { font: inherit; padding: 6px 10px; border: 1px solid #aab; border-radius: 6px; background: #fff; }
+.ctl button.go { background: #A4503A; color: #fff; border-color: #A4503A; font-weight: 600; }
+.ctl label { display: inline-flex; gap: 5px; align-items: center; }
+
+.name-row { display: flex; gap: 22px; margin: 14pt 0; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.name-row span { flex: 1; border-bottom: 1.2px solid #000; padding-bottom: 2pt; }
+ul.rules { margin: 8pt 0 0; padding-left: 1.2em; } ul.rules li { margin-bottom: 5pt; }
+
+.block { break-before: page; }
+.block:first-of-type { break-before: auto; }
+.timing { display: flex; gap: 26px; font: 10pt "Avenir Next", "Segoe UI", sans-serif; margin: 6pt 0 10pt; padding: 5pt 8pt; border: 1px solid var(--rule); }
+.timing span.line { display: inline-block; width: 7em; border-bottom: 1px solid #000; }
+.q { break-inside: avoid; margin: 0 0 15pt; padding: 0 0 11pt; border-bottom: 1px dashed var(--faint); }
+.pages-1 .q { break-after: page; border-bottom: 0; }
+.qn { font: 700 10.5pt "Avenir Next", "Segoe UI", sans-serif; margin: 0 0 3pt; }
+.qn small { font-weight: 400; color: var(--muted); }
+.q p { margin: 0 0 6pt; }
+.banner { border: 1.2px solid #000; padding: 4pt 8pt; margin: 0 0 7pt; font: 10pt "Avenir Next", "Segoe UI", sans-serif; }
+table.data { border-collapse: collapse; margin: 3pt 0 8pt; font: 10.5pt "Avenir Next", "Segoe UI", sans-serif; }
+.data th, .data td { border: 1px solid #000; padding: 2.5pt 10pt; text-align: left; } .data th { background: #eee; }
+.frac { display: inline-block; text-align: center; line-height: 1; } .frac sup, .frac sub { font-size: .72em; }
+.seq { font-size: 14pt; letter-spacing: .04em; margin: 4pt 0 8pt !important; }
+pre.code { border: 1px solid var(--rule); padding: 5pt 9pt; font: 10pt/1.45 ui-monospace, Menlo, Consolas, monospace; background: #f6f6f6; }
+svg.chart { width: 3.6in; height: auto; color: #000; display: block; }
+.ansline { font: 11pt "Avenir Next", "Segoe UI", sans-serif; margin-top: 6pt; }
+.blank { display: inline-block; border-bottom: 1.2px solid #000; min-width: 6em; height: 1.1em; vertical-align: baseline; }
+.po { display: flex; gap: 9pt; align-items: flex-start; margin: 3pt 0; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+.circle { width: 10pt; height: 10pt; border: 1.2px solid #000; border-radius: 50%; flex: none; margin-top: 3pt; }
+.sq { display: inline-block; width: 9pt; height: 9pt; border: 1.2px solid #000; vertical-align: -1pt; margin-right: 4pt; }
+.notes-box { border: 1.2px solid #000; height: 1.45in; margin: 4pt 0 6pt; background-image: linear-gradient(#e2e2e2 1px, transparent 1px), linear-gradient(90deg, #e2e2e2 1px, transparent 1px); background-size: 0.2in 0.2in; }
+.notes-label { font: 9.5pt "Avenir Next", "Segoe UI", sans-serif; color: var(--muted); }
+.first-step { border: 1.2px solid #000; padding: 5pt 9pt; margin: 4pt 0 6pt; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 10.5pt; }
+.first-step b { display: block; margin-bottom: 3pt; }
+.menu4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin: 4pt 0 6pt; }
+.menu4 > div { border: 1px solid var(--rule); padding: 4pt 8pt; font-size: 10.5pt; }
+.menu4 .t { font: 700 10pt "Avenir Next", "Segoe UI", sans-serif; }
+.nudgebox { font: 9.5pt "Avenir Next", "Segoe UI", sans-serif; margin-top: 6pt; }
+.upside { transform: rotate(180deg); font-size: 8.5pt; color: #333; border: 1px dotted var(--rule); padding: 3pt 6pt; margin-top: 3pt; }
+.upside p { margin: 0 0 2pt; }
+.tries { display: flex; flex-wrap: wrap; gap: 6pt 18pt; font: 10.5pt "Avenir Next", "Segoe UI", sans-serif; margin-top: 4pt; }
+.step { margin: 0 0 7pt; padding: 0 0 5pt; } .step .sh { font: 700 9.5pt "Avenir Next", "Segoe UI", sans-serif; color: var(--muted); margin-bottom: 2pt; }
+.why { margin-top: 5pt; font: 10pt "Avenir Next", "Segoe UI", sans-serif; } .why .blank { display: block; margin-top: 7pt; }
+table.lk { border-collapse: collapse; width: 100%; font: 10pt "Avenir Next", "Segoe UI", sans-serif; }
+.lk th { font-weight: 600; font-size: 8.5pt; border-bottom: 1.2px solid #000; padding: 3pt 2pt; } .lk td { padding: 5pt 2pt; border-bottom: 1px solid var(--faint); text-align: center; } .lk td.q1 { text-align: left; width: 46%; }
+.key table { border-collapse: collapse; width: 100%; font: 9.5pt/1.35 "Avenir Next", "Segoe UI", sans-serif; }
+.key th, .key td { border-bottom: 1px solid var(--faint); padding: 3pt 5pt; text-align: left; vertical-align: top; } .key th { border-bottom: 1.5px solid #000; }
+.key tr.g td { background: #eee; font-weight: 700; }
+.hide-screen { display: none; }
+@media print {
+  html { background: #fff; } .ctl { display: none !important; } .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="ctl" id="ctl"></div>
+<div id="out"></div>
+<!--BANK-->
+<script>
+(function () {
+'use strict';
+var B = window.BANK, CFG = B.CONFIG, qs = new URLSearchParams(location.search);
+var out = document.getElementById('out'), ctl = document.getElementById('ctl');
+var SITTINGS = { all: '', s1: 'ABC', s2: 'DGKH', s3: 'FEXS' };
+var P = { form: (qs.get('form') || 'A').toUpperCase() === 'B' ? 'B' : 'A', len: qs.get('len') === 'short' ? 'short' : 'full', blocks: (qs.get('blocks') || '').toUpperCase().replace(/[^A-Z]/g, ''),
+  key: qs.get('key') === '1', one: qs.get('pages') === '1' };
+var KINDS = { stopEarly: 'stopped before the last step', skipStep: 'skipped a step', skipAhead: 'jumped to a later result', combine: 'combined the percents', wrongBase: 'used the wrong starting amount', wrongOp: 'wrong operation',
+  unitMix: 'treated percent as dollars', misread: 'misread the figure', echo: 'repeated a number from the question', reverseLogic: 'reversed the logic', affirmConsequent: 'checked the confirming case',
+  incomplete: 'checked only one case', overcheck: 'checked everything', dismiss: 'dismissed the claim', unsupported: 'added a claim not given', misorder: 'mis-ordered', laterStep: 'blamed a later step', noneFound: 'saw no mistake', misdeduce: 'misjudged who tells the truth' };
+
+function opts(list) { return list.map(function (o) { return '<div class="po"><span class="circle"></span><span>' + (typeof o === 'string' ? o : o.t) + '</span></div>'; }).join(''); }
+function notes(label) { return '<div class="notes-label">' + (label || 'Work area: show anything you try, notice, or wonder. Messy is fine.') + '</div><div class="notes-box"></div>'; }
+function nudges(it) {
+  if (!it.hints || !it.hints.length) return '';
+  return '<div class="nudgebox"><span class="sq"></span>I used a nudge. (Nudges are printed upside down. Read them only if you are stuck.)<div class="upside">' +
+    it.hints.map(function (h, i) { return '<p><b>Nudge ' + (i + 1) + ':</b> ' + h + '</p>'; }).join('') + '</div></div>';
+}
+function ans(label) { return '<div class="ansline">' + (label || 'Answer:') + ' <span class="blank" style="min-width:9em"></span></div>'; }
+function idk(it) { return it.block === 'A' || it.block === 'C' ? '<span class="small" style="margin-left:14pt"><span class="sq"></span>I don’t know</span>' : '<span class="small" style="margin-left:14pt"><span class="sq"></span>Skip</span>'; }
+
+function item(it, sc, n) {
+  var h = '<section class="q"><div class="qn">' + n + '.' + (it.block === 'R' ? ' <small>(not graded)</small>' : '') + '</div>';
+  var v = sc.cond;
+  if (it.block === 'C' && v) h += '<div class="banner">' + CFG.stakes[v] + '</div>';
+  if (it.type === 'steps') {
+    h += it.prompt;
+    if (v === 'stepped') {
+      it.steps.forEach(function (s, i) { h += '<div class="step"><div class="sh">Step ' + (i + 1) + '</div><p>' + s.q + '</p>' + opts(s.options) + '</div>'; });
+      h += '</section><section class="q" style="break-before:page"><div class="qn">' + n + '. (last step)</div>' + it.prompt + '<div class="step"><div class="sh">Last step. Finish the steps on the previous page first.</div><p>' + it.final.q + '</p>' + opts(it.final.options) + '</div>';
+    } else h += '<p>' + it.final.q + '</p>' + opts(it.final.options) + '<div class="small" style="margin-top:4pt">Use the margin for scratch work, or ' + '<span class="sq"></span>I don’t know.</div>';
+    return h + '</section>';
+  }
+  if (it.type === 'project') {
+    h += it.prompt + it.parts.map(function (p) { return '<p style="margin:7pt 0 0"><b>' + p.key + '.</b> ' + p.q + '</p>' + ans('Answer:') + '<div class="small"><span class="sq"></span>I used a nudge. <span class="upside" style="display:inline-block;border:0;padding:0">' + p.hint + '</span></div>'; }).join('');
+    return h + '</section>';
+  }
+  var prompt = it.prompt;
+  if (it.menu && v === 'choice') {
+    h += '<p><b>Circle ONE situation you would like for this problem</b>, then solve only that version.</p><div class="menu4">' + it.menu.map(function (m) { return '<div><div class="t">◯ ' + m.label + '</div>' + m.html + '</div>'; }).join('') + '</div>';
+  } else if (it.menu) { prompt = B.dealPrompt(it, 'bus'); h += prompt; }
+  else h += prompt;
+  if (it.scaffold && v === 'forced') h += '<div class="first-step"><b>Do this first.</b>' + it.scaffold.prompt + '<br>' + it.scaffold.fields.map(function (f) { return f.label + ' = <span class="blank" style="min-width:4em"></span>&nbsp;&nbsp;&nbsp;'; }).join('') + '</div>';
+  if (it.type === 'open' || it.type === 'expr') h += notes(it.notesLabel);
+  if (it.type === 'mc' || it.qtype === 'mc') h += opts(it.options);
+  else if (it.type === 'expr') h += '<div class="tries">' + [1, 2, 3, 4, 5].map(function (i) { return '<span>Try ' + i + ': <span class="blank" style="min-width:14em"></span> = <span class="blank" style="min-width:3em"></span></span>'; }).join('') + '</div>';
+  else if (it.retry) h += '<div class="tries">' + [1, 2, 3].map(function (i) { return '<span>Try ' + i + ': <span class="blank" style="min-width:4em"></span></span>'; }).join('') + '</div>';
+  else h += ans(it.type === 'open' ? 'Your answer:' : 'Answer:');
+  if (it.why) h += '<div class="why">Why? One sentence is plenty (optional).<span class="blank"></span></div>';
+  if (it.confidence) h += '<div class="ansline">How sure are you?&nbsp; <span class="sq"></span>Guessing &nbsp; <span class="sq"></span>Pretty sure &nbsp; <span class="sq"></span>Certain</div>';
+  if (it.retry) h += '<div class="small" style="margin-top:4pt"><span class="sq"></span>I solved it &nbsp; <span class="sq"></span>I moved on without solving it</div>';
+  if (!it.readcheck && it.type !== 'open' && !it.retry && it.block !== 'H') h += idk(it);
+  if (it.type === 'open' && !it.retry) h += idk(it);
+  if (it.block === 'B' || it.block === 'D' || it.block === 'F' || it.block === 'E') h += nudges(it);
+  return h + '</section>';
+}
+
+function booklet() {
+  var seq = B.sequence(P.form, P.len, P.blocks || null), n = 0, h = '';
+  h += '<div class="sheet' + (P.one ? ' pages-1' : '') + '"><h1>' + CFG.title + '</h1><p class="small">' + CFG.product + ' v' + CFG.version + ' &middot; Printable booklet &middot; Form ' + P.form + (P.len === 'short' ? ' &middot; short version' : '') + '</p>' +
+    '<div class="name-row"><span>Name</span><span>Class or period</span><span>Date</span></div><h2>Before you start</h2><ul class="rules">' +
+    '<li>This is not a grade. It shows your teacher how you get started on problems.</li>' +
+    '<li>Work in order. <b>Do not turn back to an earlier page.</b> When you finish a page, keep going forward.</li>' +
+    '<li>“I don’t know” and “Skip” are real answers. Tick them when they are true.</li>' +
+    '<li>Scratch paper and a basic calculator are fine. No phones, other people, or AI tools.</li>' +
+    '<li>Your teacher will look at your answers, your scratch work, and the times you write at the start and end of each section.</li>' +
+    '<li>A few questions check that you are reading closely. They are not graded.</li></ul>';
+  var open = false;
+  seq.forEach(function (sc) {
+    if (sc.kind === 'intro') {
+      if (open) h += timing('end') + '</div>'; open = true;
+      var b = B.BLOCKS[sc.block];
+      h += '<div class="block' + (P.one ? ' pages-1' : '') + '"><h2>' + b.title + '</h2><p class="small" style="margin:0">' + b.text + '</p>' + timing('start');
+    } else if (sc.kind === 'item') {
+      var it = B.byId(sc.id);
+      if (it.block === 'R' && !open) { h += '<div class="block"><h2>Warm-up question</h2>'; open = true; }
+      n++; h += item(it, sc, n);
+    } else if (sc.kind === 'extras') {
+      if (open) h += '</div>'; open = true;
+      h += '<div class="block"><h2>Optional extras</h2><p class="small">You are finished with the required part. These puzzles are optional and not graded. Do as many or as few as you like.</p>';
+      sc.ids.forEach(function (id) { n++; var it = B.byId(id); h += item(it, { cond: null }, n).replace('<section class="q">', '<section class="q"><div class="small"><span class="sq"></span>I tried this one</div>'); });
+    } else if (sc.kind === 'survey') {
+      if (open) h += '</div>'; open = true;
+      var SV = B.SURVEY;
+      h += '<div class="block"><h2>Last part: a short survey</h2><p class="small">There are no right answers. Your teacher uses this to understand how to help.</p><table class="lk"><thead><tr><th></th>' + SV.scale.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        SV.likert.map(function (q) { return '<tr><td class="q1">' + q[1] + '</td>' + SV.scale.map(function () { return '<td><span class="circle" style="display:inline-block"></span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
+        '<p style="margin-top:12pt"><b>' + SV.whyPrompt + '</b></p>' + SV.why.map(function (w) { return '<div class="po"><span class="sq" style="margin-top:3pt;flex:none"></span><span>' + w[1] + '</span></div>'; }).join('') +
+        '<p style="margin-top:12pt"><b>' + SV.openPrompt + '</b></p><div class="notes-box" style="height:1in"></div>';
+    }
+  });
+  if (open) h += '</div>';
+  return h + '</div>';
+}
+function timing(kind) { return '<div class="timing"><span>' + (kind === 'start' ? 'Start time (read the clock):' : 'Finish time:') + ' <span class="line"></span></span></div>'; }
+
+/* ---------- teacher key ---------- */
+function ansText(it) {
+  if (it.type === 'steps') return it.final.options.filter(function (o) { return o.kind === 'correct'; })[0].t;
+  if (it.type === 'project') return it.parts.map(function (p) { return p.key + ') ' + p.accept[0]; }).join('  ');
+  if (it.type === 'mc' || it.qtype === 'mc') return it.options[it.answer];
+  if (it.type === 'expr') return 'Any valid expression equal to 100, e.g. 123 + 4 − 5 + 67 − 89 or 123 − 45 − 67 + 89';
+  return it.accept[0];
+}
+function distractors(it) {
+  if (it.type === 'steps') return it.final.options.filter(function (o) { return o.kind !== 'correct'; }).map(function (o) { return o.t + ' = ' + (KINDS[o.kind] || o.kind); }).join('; ');
+  if (it.kinds) return it.options.map(function (o, i) { return it.kinds[i] === 'correct' ? null : o + ' = ' + (KINDS[it.kinds[i]] || it.kinds[i]); }).filter(Boolean).join('; ');
+  return '';
+}
+function key() {
+  var A = B.sequence('A', P.len, P.blocks || null).filter(function (s) { return s.kind === 'item'; }), Bq = B.sequence('B', P.len, P.blocks || null).filter(function (s) { return s.kind === 'item'; });
+  var rows = '', last = '', n = 0;
+  A.forEach(function (sc, i) {
+    var it = B.byId(sc.id), bs = Bq[i]; n++;
+    if (it.block !== last) { last = it.block; rows += '<tr class="g"><td colspan="5">' + (B.BLOCKS[it.block] ? B.BLOCKS[it.block].title : 'Reading checks (not graded)') + '</td></tr>'; }
+    var cond = sc.cond ? (sc.cond + ' / ' + bs.cond) : '';
+    rows += '<tr><td>' + n + '</td><td>' + it.id + '</td><td>' + (cond || '') + '</td><td>' + ansText(it) + (it.hints ? '' : '') + '</td><td>' + distractors(it) + '</td></tr>';
+  });
+  return '<div class="sheet key"><h1>Teacher key</h1><p class="small">Condition column shows Form A / Form B. Tally results by condition: the comparisons that matter are open vs. first-step (B), the two stakes notes (C), choice vs. assigned (D), and answer-only vs. steps (G). Paper gives coarser data than the online version: no per-screen timing, and no record of how long a student sat before starting.</p>' +
+    '<table><thead><tr><th>#</th><th>Item</th><th>Condition (A / B)</th><th>Answer</th><th>What each wrong choice means</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<p class="small" style="margin-top:10pt"><b>Reading checks:</b> R1 correct = Purple (4th). R2 = Making posters (2nd). R3 = Skip ahead (4th). <b>Floor items</b> (FL) are deliberately trivial. A miss on a floor item with real effort means below the test’s floor.</p>' +
+    '<p class="small"><b>On paper:</b> mark an investigation (B, D, F, E) as “started” if the work area or answer line has anything in it. Note which students tick “I used a nudge,” and whether a student tried again on E1 to E3 after a wrong try (look at Try 1, 2, 3).</p></div>';
+}
+
+/* ---------- controls ---------- */
+function sittingOf() { var b = P.blocks; return b === '' ? 'all' : Object.keys(SITTINGS).filter(function (k) { return SITTINGS[k] === b; })[0] || 'custom'; }
+function drawCtl() {
+  ctl.innerHTML = '<div class="row"><b>Printable booklet</b>' +
+    '<label>Form <select id="f"><option value="A"' + (P.form === 'A' ? ' selected' : '') + '>A</option><option value="B"' + (P.form === 'B' ? ' selected' : '') + '>B</option></select></label>' +
+    '<label>Length <select id="l"><option value="full"' + (P.len === 'full' ? ' selected' : '') + '>Full</option><option value="short"' + (P.len === 'short' ? ' selected' : '') + '>Short</option></select></label>' +
+    '<label>Sitting <select id="s"><option value="all">Everything</option><option value="s1">1: warm-up, investigations, quick problems</option><option value="s2">2: deals, multi-step, longer, reasoning</option><option value="s3">3: other subjects, harder, extras, survey</option></select></label>' +
+    '<label><input type="checkbox" id="o"' + (P.one ? ' checked' : '') + '> One question per page</label></div>' +
+    '<div class="row"><button class="go" id="p">Print this</button><button id="k">' + (P.key ? 'Show booklet' : 'Show teacher key') + '</button><span class="small">Give half the class Form A and half Form B. The forms differ in which questions get which condition. Use “One question per page” to hand out pages one at a time and enforce no going back.</span></div>';
+  var s = document.getElementById('s'); s.value = sittingOf() in SITTINGS ? sittingOf() : 'all';
+  function go() { var q = new URLSearchParams(); q.set('form', document.getElementById('f').value); q.set('len', document.getElementById('l').value); var sv = SITTINGS[document.getElementById('s').value]; if (sv) q.set('blocks', sv); if (document.getElementById('o').checked) q.set('pages', '1'); if (P.key) q.set('key', '1'); location.search = q.toString(); }
+  ['f', 'l', 's', 'o'].forEach(function (id) { document.getElementById(id).addEventListener('change', go); });
+  document.getElementById('p').addEventListener('click', function () { window.print(); });
+  document.getElementById('k').addEventListener('click', function () { var q = new URLSearchParams(location.search); if (P.key) q.delete('key'); else q.set('key', '1'); location.search = q.toString(); });
+}
+drawCtl();
+out.innerHTML = P.key ? key() : booklet();
+window.__print = { P: P };
+})();
+</script>
+</body>
+</html>

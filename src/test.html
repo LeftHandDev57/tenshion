@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How you get started</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/*THEME*/
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+#app { max-width: 700px; margin: 0 auto; padding: 20px 16px 72px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.card:focus { outline: none; }
+
+/* progress cord: taut at the start, gaining slack as the student moves on */
+.route { margin: 4px 0 14px; }
+.route-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: var(--muted); margin-bottom: 2px; }
+.route-name { font: 700 0.95rem var(--display); color: var(--ink); }
+.cordbar { display: block; width: 100%; height: auto; overflow: visible; }
+.cordbar path { fill: none; stroke-linecap: round; }
+.cordbar .base { stroke: var(--seg); stroke-width: 3; }
+.cordbar .done { stroke: var(--act); stroke-width: 3.5; }
+.cordbar .bead { fill: var(--sheet); stroke: var(--seg); stroke-width: 2; } .cordbar .bead.on { fill: var(--act); stroke: var(--act); }
+.cordbar .end { fill: var(--paper); stroke: var(--muted); stroke-width: 2.5; }
+.cordbar .now { fill: var(--cord); stroke: var(--ink); stroke-width: 2.5; }
+
+/* card */
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 28px 28px 22px; }
+h1 { font: 750 2rem/1.1 var(--display); margin: 0 0 12px; letter-spacing: -0.02em; }
+h2 { font: 720 1.5rem/1.15 var(--display); margin: 0 0 10px; letter-spacing: -0.015em; }
+.wm { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; } .wm b { color: var(--sh); font-weight: 800; }
+.foot { margin: 14px 4px 0; font-size: 0.8rem; color: var(--muted); } .foot .wm b { color: var(--act); }
+/* chapter band: welcome, part intros and the end screen */
+.card.has-band { padding: 0; overflow: hidden; }
+.band { background: var(--hero); color: var(--onhero); padding: 22px 28px 0; }
+.band .bmark { font-size: 0.95rem; opacity: 0.92; margin: 0 0 18px; }
+.band .bmark b { color: var(--sh); }
+.band h1, .band h2 { color: var(--onhero); filter: var(--chalk); margin: 0; font-size: clamp(2rem, 8vw, 3.1rem); line-height: 1.02; letter-spacing: -0.03em; }
+.band .kicker { font: 600 0.92rem var(--display); opacity: 0.88; margin: 0 0 6px; }
+.band .bcord { display: block; width: calc(100% + 56px); margin: 14px -28px 0; height: auto; overflow: visible; }
+.band .bcord path { fill: none; stroke: var(--cord); filter: var(--chalk); stroke-width: 4.5; stroke-linecap: round; }
+.band .bcord path.hit { stroke: transparent; stroke-width: 36px; filter: none; pointer-events: stroke; cursor: grab; touch-action: none; }
+.band .bmark { cursor: grab; touch-action: pan-y; }
+.band .bcord .a { fill: var(--hero); stroke: var(--onhero); stroke-width: 3; } .band .bcord .bead { fill: var(--sh); stroke: var(--onhero); stroke-width: 3; }
+.pad { padding: 24px 28px 22px; }
+.relax { animation: relax 1.7s cubic-bezier(.2,.7,.2,1) both; font-variation-settings: "wdth" 100; }
+@keyframes relax { from { font-variation-settings: "wdth" 125; letter-spacing: -0.015em; } to { font-variation-settings: "wdth" 100; letter-spacing: -0.03em; } }
+.lede { font: 1.15rem/1.55 var(--serif); margin: 0 0 18px; max-width: 34em; }
+.small { font-size: 0.9rem; color: var(--muted); }
+ul.rules { margin: 0 0 18px; padding-left: 1.2em; max-width: 36em; }
+ul.rules li { margin-bottom: 8px; }
+
+/* problem text */
+.problem { font: 1.18rem/1.6 var(--serif); max-width: 34em; }
+.problem p { margin: 0 0 12px; }
+.problem .seq { font-size: 1.4rem; letter-spacing: 0.04em; margin: 10px 0 14px; }
+.problem table.data { border-collapse: collapse; margin: 6px 0 14px; font: 1rem var(--sans); }
+.data th, .data td { border: 1px solid var(--rule); padding: 6px 14px; text-align: left; }
+.data th { background: var(--note); font-weight: 600; }
+.problem .frac { display: inline-block; text-align: center; line-height: 1; font-size: 0.95em; }
+.frac sup, .frac sub { font-size: 0.72em; }
+pre.code { background: var(--note); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; font: 0.95rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; }
+svg.chart { width: 100%; max-width: 420px; height: auto; color: var(--ink); display: block; margin: 6px 0 12px; }
+
+/* stakes banner */
+.banner { border-left: 4px solid var(--act); background: var(--note); padding: 9px 14px; margin: 0 0 18px; font-size: 0.97rem; border-radius: 0 4px 4px 0; }
+.banner.b-low { border-left-color: var(--good); }
+
+/* work area: ruled like grid paper, text sits on the lines */
+.bench { margin: 18px 0 6px; border: 1px solid var(--rule); border-top: 5px solid var(--rule); border-radius: 4px; padding: 12px 14px 14px; background: var(--sheet); }
+.bench label, .field-label { display: block; font-size: 0.9rem; color: var(--muted); margin: 0 0 6px; }
+textarea.notes {
+  width: 100%; min-height: 132px; resize: vertical; border: 0; padding: 0 2px; color: var(--ink); font: 16px/22px var(--sans);
+  background-color: transparent; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px; background-attachment: local; background-position: 0 21px;
+}
+textarea.notes:focus { outline: none; }
+.bench:focus-within { border-color: var(--act); border-top-color: var(--act); }
+.answer-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rule); flex-wrap: wrap; }
+.answer-row label { margin: 0; }
+input.ans, input.sf {
+  font: 1.2rem var(--sans); padding: 8px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); color: var(--ink); min-height: 44px; width: 11em;
+}
+input.expr { width: min(100%, 26em); font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.04em; }
+input.ans:focus, input.sf:focus { border-color: var(--act); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--act) 30%, transparent); }
+.stand { margin-top: 14px; }
+.stand .answer-row { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* options */
+.opts { display: grid; gap: 8px; margin: 14px 0 6px; max-width: 34em; }
+.opt { display: flex; align-items: center; gap: 12px; text-align: left; font: 1.05rem/1.35 var(--sans); padding: 11px 14px; min-height: 46px; background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.opt:hover { border-color: var(--act); }
+.opt .dot { width: 16px; height: 16px; flex: none; border: 2px solid var(--muted); border-radius: 50%; }
+.opt.on { border-color: var(--act); background: var(--note); }
+.opt.on .dot { border-color: var(--act); background: radial-gradient(var(--act) 45%, transparent 50%); }
+.opt:disabled { cursor: default; opacity: 0.7; }
+.conf { margin: 16px 0 0; }
+.conf .opts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 34em; }
+.conf .opt { justify-content: center; }
+
+/* choice menu */
+.menu p { font: 1.1rem var(--serif); margin: 0 0 10px; }
+.menu-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; max-width: 34em; }
+
+/* scaffold */
+.scaffold { background: var(--note); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; margin: 6px 0 4px; }
+.scaffold p { margin: 0 0 10px; font: 1.05rem var(--serif); }
+.sf-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.sf-row label { display: flex; align-items: center; gap: 8px; }
+input.sf { width: 6em; }
+.done-line { color: var(--muted); font-size: 0.92rem; margin: 6px 0; }
+
+/* steps */
+.stepcard { border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; margin-top: 14px; }
+.stephead { font-size: 0.9rem; color: var(--muted); margin: 0 0 6px; }
+.stepq { font: 1.12rem/1.5 var(--serif); margin: 0 0 4px; }
+.donesteps { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.92rem; }
+.donesteps li { padding: 3px 0; }
+
+/* project */
+.parts { margin: 14px 0 0; padding: 0; list-style: none; }
+.parts li.done { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--rule); font: 1.02rem/1.45 var(--serif); }
+.parts li.done b { font-family: var(--sans); min-width: 1.4em; }
+.parts li.done .pv { margin-left: auto; font-family: var(--sans); font-weight: 600; white-space: nowrap; }
+
+/* hints + feedback */
+.nudges { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 34em; }
+.nudges li { border-left: 4px solid var(--nudge); background: var(--note); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.98rem; }
+.fb { min-height: 1.4em; margin: 10px 0 0; font-size: 0.98rem; }
+.fb.good { color: var(--good); font-weight: 600; }
+.attempts { margin: 6px 0 0; padding: 0; list-style: none; font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+
+/* actions */
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+.actions .right { display: flex; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+.btn { font: 650 1rem var(--display); min-height: 46px; padding: 10px 20px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--act); color: var(--act-ink); }
+.btn-primary:disabled { background: var(--seg); color: var(--muted); cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn-nudge { background: var(--nudge); color: var(--nudge-ink); }
+.btn-nudge:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* welcome */
+.fields { display: grid; gap: 14px; margin: 0 0 20px; max-width: 24em; }
+.fields input { width: 100%; font: 1.1rem var(--sans); padding: 10px 12px; min-height: 46px; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); color: var(--ink); }
+.fields input:focus { border-color: var(--act); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--act) 30%, transparent); }
+
+/* extras / survey */
+.extras { display: grid; gap: 10px; margin: 14px 0; }
+.xcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; }
+.xcard.done { color: var(--muted); }
+table.likert { width: 100%; border-collapse: collapse; margin: 8px 0 18px; }
+table.likert th { font-weight: 500; font-size: 0.78rem; color: var(--muted); text-align: center; width: 10%; padding: 0 2px 6px; }
+table.likert td { padding: 9px 2px; border-top: 1px solid var(--rule); text-align: center; }
+table.likert td.q { text-align: left; width: 50%; padding-right: 12px; font-size: 0.97rem; }
+table.likert input { width: 22px; height: 22px; accent-color: var(--act); }
+.why { display: grid; gap: 6px; margin: 8px 0 16px; }
+.why label { display: flex; gap: 10px; align-items: flex-start; }
+.why input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--act); }
+textarea.plain { width: 100%; min-height: 80px; font: 1rem var(--sans); padding: 10px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); color: var(--ink); }
+.whybox { margin-top: 14px; max-width: 34em; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 6px; font-size: 0.95rem; z-index: 9; }
+.tbar { position: fixed; right: 12px; bottom: 12px; background: var(--ink); color: var(--paper); padding: 8px 10px; border-radius: 6px; font-size: 0.82rem; z-index: 8; }
+.tbar select { font: inherit; }
+.endbox { background: var(--note); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; margin: 16px 0; }
+.endbox .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+  .card { padding: 20px 16px 16px; }
+  .card.has-band { padding: 0; } .band { padding: 18px 16px 0; } .band .bcord { width: calc(100% + 32px); margin-inline: -16px; } .pad { padding: 18px 16px 16px; }
+  h1 { font-size: 1.6rem; }
+  .actions .right { width: 100%; }
+  .actions .right .btn { flex: 1; }
+  table.likert th { font-size: 0.68rem; }
+  table.likert td.q { width: 40%; font-size: 0.9rem; }
+  .conf .opts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<!--DEFS-->
+<div id="app"><noscript><p>This test needs JavaScript turned on.</p></noscript></div>
+<!--BANK-->
+<!--TENSION-->
+<script>
+(function () {
+'use strict';
+var B = window.BANK, CFG = B.CONFIG, P = new URLSearchParams(location.search);
+// Links can also use hash tokens (needed on hosted pages that drop ?query strings): #form-A_len-short_blocks-ABC_class-P4_teacher
+try { location.hash.replace(/^#/, '').split('_').forEach(function (t) { if (!t) return; var i = t.indexOf('-'); if (i < 0) P.set(t, '1'); else P.set(t.slice(0, i), t.slice(i + 1)); }); } catch (e) {}
+var API = /^https?:$/.test(location.protocol) ? (CFG.api || '') : ''; // session codes need the Worker; opened from a file, the class box is used
+var app = document.getElementById('app');
+var KEY = 'sd1.session';
+var mem = {};
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+};
+var S = null, cur = null;
+
+/* ---------- helpers ---------- */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return Math.abs(h); }
+function load() { try { return JSON.parse(store.get(KEY)); } catch (e) { return null; } }
+function save() { if (S) store.set(KEY, JSON.stringify(S)); }
+function toast(msg) {
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
+  document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
+}
+
+/* ---------- per-screen measurement ---------- */
+function begin(meta) {
+  cur = { meta: meta, t: performance.now(), enteredAt: Date.now() - (S ? S.t0 : Date.now()), hidden: 0, hidStart: null, blurs: 0,
+    firstAction: null, firstKey: null, pastes: 0, pastedChars: 0 };
+  window.scrollTo(0, 0);
+}
+function since() { return Math.round(performance.now() - cur.t); }
+function act(isKey) { var ms = since(); if (cur.firstAction === null) cur.firstAction = ms; if (isKey && cur.firstKey === null) cur.firstKey = ms; }
+function watch(node) {
+  if (!node) return;
+  node.addEventListener('input', function () { act(true); });
+  node.addEventListener('paste', function (e) {
+    cur.pastes++; var t = (e.clipboardData && e.clipboardData.getData('text')) || ''; cur.pastedChars += t.length;
+  });
+}
+document.addEventListener('visibilitychange', function () {
+  if (!cur) return;
+  if (document.hidden) cur.hidStart = performance.now();
+  else if (cur.hidStart !== null) { cur.hidden += performance.now() - cur.hidStart; cur.hidStart = null; }
+});
+window.addEventListener('blur', function () { if (cur) cur.blurs++; });
+
+function commit(rec) {
+  var m = cur.meta;
+  var base = {
+    id: m.id, kind: m.kind, block: m.block || null, cond: m.cond || null, type: m.type || null, domain: m.domain || null, tags: m.tags || [],
+    enteredAt: cur.enteredAt, ms: since(), hiddenMs: Math.round(cur.hidden + (cur.hidStart !== null ? performance.now() - cur.hidStart : 0)),
+    blurs: cur.blurs, firstActionMs: cur.firstAction, firstKeyMs: cur.firstKey, pastes: cur.pastes, pastedChars: cur.pastedChars,
+    thr: m.thr || null, words: m.words || 0
+  };
+  var out = {}; Object.keys(base).forEach(function (k) { out[k] = base[k]; }); Object.keys(rec || {}).forEach(function (k) { out[k] = rec[k]; });
+  S.records.push(out); S.idx++; save(); render();
+}
+
+/* ---------- progress route ---------- */
+function partAt(i) {
+  var sc = S.seq[i]; if (!sc) return null;
+  if (sc.kind === 'extras') return 'X';
+  if (sc.kind === 'survey') return 'S';
+  if (sc.block === 'R') return sc.id === 'R1' ? partAt(i + 1) : partAt(i - 1);
+  return sc.block;
+}
+function partName(p) { return p === 'X' ? 'Optional extras' : p === 'S' ? 'Short survey' : B.BLOCKS[p].title; }
+function qpt(t, cy, x0, x1, y0) { var u = 1 - t, c = (x0 + x1) / 2; return { x: u * u * x0 + 2 * u * t * c + t * t * x1, y: u * u * y0 + 2 * u * t * cy + t * t * y0 }; }
+/* Cord for the board bands. bead = 0..1 position of the pink bead along the cord; sag = how slack it hangs. */
+function bandCord(sag, bead) {
+  var x0 = 14, x1 = 626, y0 = 14, cy = y0 + 2 * sag, pt = qpt(bead, cy, x0, x1, y0);
+  return '<svg class="bcord" viewBox="0 0 640 ' + (y0 + sag + 18) + '" aria-hidden="true"><path d="M' + x0 + ' ' + y0 + ' Q 320 ' + cy + ' ' + x1 + ' ' + y0 + '"/>' +
+    '<circle class="a" cx="' + x0 + '" cy="' + y0 + '" r="7"/><circle class="a" cx="' + x1 + '" cy="' + y0 + '" r="7"/><circle class="bead" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="8"/></svg>';
+}
+function band(kicker, titleTag, title, sag, bead, relax) {
+  return '<div class="band dust"><p class="bmark wm" aria-hidden="true">ten<b>SH</b>ion Diagnostic</p>' + (kicker ? '<p class="kicker">' + esc(kicker) + '</p>' : '') +
+    '<' + titleTag + (relax ? ' class="relax"' : '') + '>' + title + '</' + titleTag + '>' + bandCord(sag, bead) + '</div>';
+}
+function routeHtml() {
+  if (!S || S.idx < 0 || S.idx >= S.seq.length) return '';
+  var parts = [], first = {}, total = S.seq.length;
+  S.seq.forEach(function (_, i) { var p = partAt(i); if (!p) return; if (!(p in first)) { first[p] = i; parts.push(p); } });
+  var now = partAt(S.idx), ni = parts.indexOf(now);
+  var p = Math.max(0, Math.min(1, S.idx / total)), x0 = 8, x1 = 632, y0 = 12, sag = 10 * p, cy = y0 + 2 * sag;
+  var d = function (cx, ex, ey) { return 'M' + x0 + ' ' + y0 + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1); };
+  var cur = qpt(p, cy, x0, x1, y0), sub = { cx: x0 + (320 - x0) * p, ex: cur.x, ey: cur.y };
+  var beads = '';
+  parts.forEach(function (pt, i) { if (!i) return; var t = first[pt] / total, q = qpt(t, cy, x0, x1, y0); beads += '<circle class="bead' + (t <= p ? ' on' : '') + '" cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="3.6"/>'; });
+  var svg = '<svg class="cordbar" viewBox="0 0 640 ' + (y0 + sag + 12) + '" aria-hidden="true"><path class="base" d="' + d(320, x1, y0) + '"/>' +
+    '<path class="done" d="' + d(sub.cx, sub.ex, sub.ey) + '"/>' + beads + '<circle class="end" cx="' + x0 + '" cy="' + y0 + '" r="5"/><circle class="end" cx="' + x1 + '" cy="' + y0 + '" r="5"/>' +
+    '<circle class="now" cx="' + cur.x.toFixed(1) + '" cy="' + cur.y.toFixed(1) + '" r="6.5"/></svg>';
+  return '<div class="route" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(p * 100) + '"><div class="route-top"><span class="route-name">' + esc(partName(now)) + '</span><span>Part ' + (ni + 1) + ' of ' + parts.length + '</span></div>' + svg + '</div>';
+}
+function frame(inner, cls) {
+  var tb = '';
+  if (S && S.teacherMode && S.idx >= 0) {
+    var seen = {}, opts = '';
+    S.seq.forEach(function (_, i) { var p = partAt(i); if (p && !seen[p]) { seen[p] = 1; opts += '<option value="' + i + '">' + esc(partName(p)) + '</option>'; } });
+    tb = '<div class="tbar">Preview: jump to <select id="jump"><option value="">&hellip;</option>' + opts + '</select> &middot; form ' + S.form + '</div>';
+  }
+  app.innerHTML = routeHtml() + '<main class="card ' + (cls || '') + '" id="card" tabindex="-1">' + inner + '</main>' +
+    '<p class="foot"><span class="wm">ten<b>SH</b>ion</span> Diagnostic v' + esc(CFG.version) + '</p>' + tb;
+  var j = $('#jump'); if (j) j.addEventListener('change', function () { if (j.value !== '') { S.idx = +j.value; save(); render(); } });
+  var c = $('#card'); if (c) c.focus({ preventScroll: true });
+  if (window.Tension) Tension.scan(app);
+}
+
+/* ---------- session ---------- */
+function newSession(name, code, session) {
+  var f = (P.get('form') || '').toUpperCase();
+  if (f !== 'A' && f !== 'B') f = hash((name + '|' + code).toLowerCase()) % 2 ? 'B' : 'A';
+  var len = P.get('len') === 'short' ? 'short' : 'full', blocks = P.get('blocks') ? P.get('blocks').toUpperCase().replace(/[^A-Z]/g, '') : null;
+  S = {
+    v: 1, testId: CFG.testId, student: { name: name, code: code }, session: session || '', form: f, len: len, blocks: blocks, teacherMode: P.get('teacher') === '1',
+    t0: Date.now(), startedAt: new Date().toISOString(), seq: B.sequence(f, len, blocks), idx: -1, records: [], reloads: 0, backAttempts: 0,
+    finished: false, survey: null,
+    device: { w: window.innerWidth, h: window.innerHeight, touch: 'ontouchstart' in window, ua: navigator.userAgent }
+  };
+  save();
+}
+
+/* ---------- screens ---------- */
+function renderWelcome() {
+  S = null; cur = null;
+  frame(band('', 'h1', esc(CFG.title), 14, 0, true) + '<div class="pad">' +
+    '<p class="lede">A set of problems and questions that shows your teacher how you start and keep going. A score alone can’t show that.</p>' +
+    '<form id="wf"><div class="fields"><div><label class="field-label" for="nm">First name</label><input id="nm" autocomplete="off" required></div>' +
+    (API
+      ? '<div><label class="field-label" for="sc">Session code from your teacher</label><input id="sc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="' + esc(P.get('c') || '') + '"></div>'
+      : '<div><label class="field-label" for="cd">Class or period</label><input id="cd" autocomplete="off" value="' + esc(P.get('class') || '') + '"></div>') + '</div>' +
+    '<p class="small" id="wmsg" aria-live="polite">Your teacher sees your answers, your timing, and anything you type.</p>' +
+    '<div class="actions"><span></span><div class="right"><button class="btn btn-primary" id="go" type="submit">Continue</button></div></div></form></div>', 'has-band');
+  $('#wf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('#nm').value.trim(); if (!n) { $('#nm').focus(); return; }
+    if (!$('#sc')) { newSession(n, $('#cd').value.trim()); return render(); }
+    var raw = $('#sc').value, code = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), msg = $('#wmsg'), go = $('#go');
+    if (!code) { msg.textContent = 'Type the session code your teacher gave you.'; $('#sc').focus(); return; }
+    go.disabled = true; msg.textContent = 'Checking the code…';
+    fetch(API + '/info/' + encodeURIComponent(code), { cache: 'no-store' }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
+      if (!x.ok) { go.disabled = false; msg.textContent = 'That code was not found. Check it with your teacher.'; return; }
+      if (!x.j.open) { go.disabled = false; msg.textContent = 'That session is closed. Ask your teacher.'; return; }
+      newSession(n, x.j.label, code); render();
+    }, function () {
+      // Offline or API unreachable: let them take the test; they hand in a file or code at the end.
+      go.disabled = false; msg.textContent = 'Could not reach the server. You can still take the test and hand in the file at the end. Press Continue again to go on.';
+      if (!go.dataset.offline) { go.dataset.offline = '1'; return; }
+      newSession(n, '', code); render();
+    });
+  });
+}
+function renderResume() {
+  frame(band('', 'h1', 'Welcome back, ' + esc(S.student.name), 14, 0.35, false) + '<div class="pad"><p class="lede">Your place is saved. You will pick up at the screen you were on.</p>' +
+    '<div class="actions"><button class="btn btn-ghost" id="new" type="button">Not ' + esc(S.student.name) + '? Start a new session</button><div class="right"><button class="btn btn-primary" id="go" type="button">Continue</button></div></div></div>', 'has-band');
+  $('#go').addEventListener('click', function () { S.reloads++; save(); render(); });
+  var armedNew = false;
+  $('#new').addEventListener('click', function () {
+    var b = $('#new');
+    if (!armedNew) { armedNew = true; b.textContent = 'Tap again. This erases ' + S.student.name + '’s unsaved progress on this device.'; return; }
+    store.del(KEY); renderWelcome();
+  });
+}
+function renderInstructions() {
+  begin({ id: 'instructions', kind: 'instructions', words: B.wordCount(CFG.instructions.join(' ')) });
+  frame('<h2>Before you start</h2><ul class="rules">' + CFG.instructions.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+    '<div class="actions"><span></span><div class="right"><button class="btn btn-primary" id="go" type="button">Begin</button></div></div>');
+  $('#go').addEventListener('click', function () { commit({}); });
+}
+function renderIntro(sc) {
+  var b = B.BLOCKS[sc.block];
+  begin({ id: 'intro-' + sc.block, kind: 'intro', block: sc.block, words: B.wordCount(b.text) });
+  var pn = partAt(S.idx), pp = []; S.seq.forEach(function (_, i) { var q = partAt(i); if (q && pp.indexOf(q) < 0) pp.push(q); });
+  var k = Math.max(0, pp.indexOf(pn));
+  frame(band('Part ' + (k + 1) + ' of ' + pp.length, 'h2', esc(b.title), 14 - 10 * (k / Math.max(1, pp.length - 1)), k / Math.max(1, pp.length - 1), false) +
+    '<div class="pad"><p class="lede">' + esc(b.text) + '</p>' +
+    '<div class="actions"><span></span><div class="right"><button class="btn btn-primary" id="go" type="button">Start</button></div></div></div>', 'has-band');
+  $('#go').addEventListener('click', function () { commit({}); });
+}
+
+function optsHtml(list) {
+  return '<div class="opts" role="radiogroup">' + list.map(function (o, i) {
+    return '<button type="button" class="opt" role="radio" aria-checked="false" data-i="' + i + '"><span class="dot"></span><span>' + (typeof o === 'string' ? o : o.t) + '</span></button>';
+  }).join('') + '</div>';
+}
+function bindOpts(root, onPick) {
+  var btns = $$('.opt', root);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true'); onPick(+b.getAttribute('data-i'));
+    });
+  });
+}
+
+/* Generic single-item screen: num / mc / open (with scaffold, choice, retry) / expr */
+function renderSimple(it, sc) {
+  var variant = sc.cond || null;
+  var retry = !!it.retry, isOpen = it.type === 'open', isMc = it.type === 'mc' || it.qtype === 'mc', isExpr = it.type === 'expr';
+  var needScaffold = !!(it.scaffold && variant === 'forced'), needChoice = !!(it.menu && variant === 'choice');
+  var st = { sel: null, hintLog: [], attempts: [], conf: null, choice: null, choiceMs: null, scaffold: null, scaffoldDone: !needScaffold,
+    correct: false, gaveUp: false };
+  var promptHtml = it.prompt || (needChoice ? '' : B.dealPrompt(it, null));
+  begin({ id: it.id, kind: 'item', block: it.block, cond: variant, type: it.type, domain: it.domain, tags: it.tags, thr: B.rapidMs(it), words: B.wordCount(promptHtml || (it.menu && it.menu[0].html)) });
+
+  var h = '';
+  if (it.block === 'C' && variant) h += '<div class="banner b-' + variant + '">' + esc(CFG.stakes[variant]) + '</div>';
+  if (needChoice) {
+    h += '<div class="menu" id="menu"><p>Pick the situation you would like for this problem.</p><div class="menu-row">' +
+      it.menu.map(function (m) { return '<button type="button" class="btn btn-ghost" data-k="' + m.key + '">' + esc(m.label) + '</button>'; }).join('') + '</div></div>';
+  }
+  h += '<div class="problem' + (needChoice ? ' hidden' : '') + '" id="prob">' + promptHtml + '</div>';
+  if (needScaffold) {
+    h += '<div class="scaffold" id="scaf"><p>' + esc(it.scaffold.prompt) + '</p><div class="sf-row">' +
+      it.scaffold.fields.map(function (f, i) { return '<label>' + esc(f.label) + ' <input class="sf" inputmode="decimal" autocomplete="off" data-i="' + i + '"></label>'; }).join('') +
+      '</div><button class="btn btn-primary" id="sfgo" type="button" disabled>Done with this step</button></div>';
+  }
+  var bench = '';
+  if (isOpen || isExpr) {
+    bench += '<div class="bench"><label for="notes">' + (it.notesLabel || 'Work area: show anything you try, notice, or wonder. Messy is fine.') + '</label>' +
+      '<textarea class="notes" id="notes" spellcheck="false" placeholder="Start anywhere. A guess, a sketch, a question."></textarea>';
+    if (!isMc) bench += '<div class="answer-row"><label for="ans">' + (isExpr ? 'Your expression' : 'Your answer') + '</label>' +
+      '<input class="ans' + (isExpr ? ' expr' : '') + '" id="ans" ' + (isExpr ? 'autocomplete="off"' : 'inputmode="decimal" autocomplete="off"') + '></div>';
+    else bench += optsHtml(it.options);
+    bench += '</div>';
+  } else if (isMc) {
+    bench += optsHtml(it.options);
+    if (it.why) bench += '<div class="whybox"><label class="field-label" for="why">Why? One sentence is plenty (optional).</label><textarea class="plain" id="why" rows="2"></textarea></div>';
+  } else {
+    bench += '<div class="stand"><div class="answer-row"><label for="ans">Your answer</label><input class="ans" id="ans" inputmode="decimal" autocomplete="off"></div></div>';
+  }
+  h += '<div id="work" class="' + ((needScaffold || needChoice) ? 'hidden' : '') + '">' + bench;
+  if (it.confidence) h += '<div class="conf hidden" id="conf"><p class="field-label">How sure are you?</p>' + optsHtml(['Guessing', 'Pretty sure', 'Certain']) + '</div>';
+  h += '<p class="fb" id="fb" aria-live="polite"></p>';
+  if (isExpr) h += '<ul class="attempts" id="att"></ul>';
+  h += '</div><ol class="nudges" id="nudges"></ol>';
+  var canHint = !!(it.hints && it.hints.length && !it.readcheck);
+  var skipLabel = retry ? 'Move on without solving' : (it.block === 'A' || it.block === 'C' ? 'I don’t know' : 'Skip');
+  h += '<div class="actions"><div>' + (canHint ? '<button class="btn btn-nudge" id="stuck" type="button">I’m stuck — give me a nudge</button>' : '') + '</div><div class="right">' +
+    (it.readcheck ? '' : '<button class="btn btn-ghost" id="skip" type="button">' + skipLabel + '</button>') +
+    '<button class="btn btn-primary" id="next" type="button" disabled>' + (retry ? 'Check' : 'Next') + '</button></div></div>';
+  frame(h, '');
+
+  var notesEl = $('#notes'), ansEl = $('#ans'), whyEl = $('#why'), nextB = $('#next'), fb = $('#fb');
+  watch(notesEl); watch(ansEl); watch(whyEl);
+
+  function val() { if (isMc) return st.sel === null ? '' : st.sel; return ansEl ? ansEl.value.trim() : ''; }
+  function has() { var v = val(); return v !== '' && v !== null; }
+  function update() {
+    var gate = st.scaffoldDone && (!needChoice || st.choice !== null);
+    var notes = notesEl ? notesEl.value.trim() : '';
+    var confOk = !it.confidence || !has() || st.conf !== null;
+    if (it.confidence) $('#conf').classList.toggle('hidden', !has());
+    if (retry) nextB.disabled = st.correct ? false : !(gate && has());
+    else if (isOpen) nextB.disabled = !(gate && (has() || notes) && confOk);
+    else nextB.disabled = !(has() && confOk);
+  }
+  if (notesEl) notesEl.addEventListener('input', update);
+  if (ansEl) {
+    ansEl.addEventListener('input', update);
+    ansEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !nextB.disabled) { e.preventDefault(); nextB.click(); } });
+  }
+  var work = $('#work');
+  if (isMc) bindOpts($('.opts', work), function (i) { st.sel = i; act(false); update(); });
+  if (it.confidence) bindOpts($('#conf'), function (i) { st.conf = i; update(); });
+
+  if (needChoice) {
+    $$('#menu button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.choice = b.getAttribute('data-k'); st.choiceMs = since();
+        $('#prob').innerHTML = B.dealPrompt(it, st.choice); $('#prob').classList.remove('hidden');
+        $$('#menu button').forEach(function (x) { x.disabled = true; x.classList.toggle('btn-primary', x === b); });
+        work.classList.remove('hidden'); update();
+      });
+    });
+  }
+  if (needScaffold) {
+    var sfs = $$('.sf'), sfFirst = null;
+    sfs.forEach(function (inp) {
+      watch(inp);
+      inp.addEventListener('input', function () {
+        if (sfFirst === null) sfFirst = since();
+        $('#sfgo').disabled = !sfs.every(function (x) { return x.value.trim() !== ''; });
+      });
+    });
+    $('#sfgo').addEventListener('click', function () {
+      var vals = sfs.map(function (x) { return x.value.trim(); });
+      st.scaffold = { firstMs: sfFirst, doneMs: since(), values: vals, oks: vals.map(function (v, i) { return B.check({ type: 'num', accept: it.scaffold.fields[i].accept }, v); }) };
+      st.scaffoldDone = true; sfs.forEach(function (x) { x.disabled = true; });
+      $('#scaf').innerHTML = '<p class="done-line">First step done. Now the main question.</p>'; work.classList.remove('hidden'); update();
+    });
+  }
+  if (canHint) {
+    $('#stuck').addEventListener('click', function () {
+      var k = st.hintLog.length; if (k >= it.hints.length) return;
+      st.hintLog.push({ t: since(), level: k + 1 });
+      var li = document.createElement('li'); li.innerHTML = '<b>Nudge ' + (k + 1) + ':</b> ' + it.hints[k]; $('#nudges').appendChild(li);
+      if (st.hintLog.length >= it.hints.length) { $('#stuck').disabled = true; $('#stuck').textContent = 'No more nudges'; } else $('#stuck').textContent = 'Another nudge';
+    });
+  }
+
+  function record(skipped) {
+    var v = val(), notes = notesEl ? notesEl.value : '', rec = {
+      answer: isMc ? (v === '' ? null : v) : (v === '' ? null : v), notes: notes, notesChars: notes.trim().length, skipped: !!skipped, gaveUp: st.gaveUp,
+      attempts: st.attempts, hints: st.hintLog, conf: st.conf, choice: st.choice, choiceMs: st.choiceMs, scaffold: st.scaffold,
+      variant: variant
+    };
+    if (whyEl) { rec.why = whyEl.value; rec.whyChars = whyEl.value.trim().length; }
+    if (retry) rec.correct = st.correct;
+    else rec.correct = (!skipped && has()) ? B.check(it, v) : null;
+    if (it.readcheck) { rec.passed = st.sel === it.answer; rec.pos = it.pos; }
+    if (isMc && st.sel !== null && it.kinds) rec.pick = it.kinds[st.sel];
+    commit(rec);
+  }
+  function check() {
+    var v = val(); if (v === '') return;
+    var t = since(), ok, entry = { t: t, v: String(v) };
+    if (isExpr) {
+      var r = B.evalDigits(v);
+      if (!r.ok) { entry.ok = false; entry.invalid = true; fb.textContent = r.reason; fb.className = 'fb'; }
+      else { entry.ok = r.value === 100; entry.value = r.value; fb.textContent = entry.ok ? 'Yes. That adds up to 100.' : 'That adds up to ' + r.value + ', not 100. Keep going or move on.'; fb.className = entry.ok ? 'fb good' : 'fb'; }
+      ok = entry.ok;
+      var li = document.createElement('li'); li.textContent = String(v) + (entry.value !== undefined ? '  = ' + entry.value : '  (not valid)'); $('#att').appendChild(li);
+    } else {
+      ok = B.check(it, v); entry.ok = ok;
+      fb.textContent = ok ? 'Yes, that’s it.' : 'Not quite. Try again, ask for a nudge, or move on.'; fb.className = ok ? 'fb good' : 'fb';
+    }
+    st.attempts.push(entry);
+    if (ok) {
+      st.correct = true; ansEl.readOnly = true; nextB.textContent = 'Continue'; nextB.disabled = false;
+      var sk = $('#skip'); if (sk) sk.classList.add('hidden'); var sb = $('#stuck'); if (sb) sb.classList.add('hidden');
+    } else { ansEl.focus(); }
+  }
+  nextB.addEventListener('click', function () { if (retry && !st.correct) check(); else record(false); });
+  var skipB = $('#skip');
+  if (skipB) skipB.addEventListener('click', function () { if (retry) st.gaveUp = true; record(true); });
+  update();
+}
+
+/* Multi-step problem: "trap" (answer choices only) or "stepped" (guided steps, then the answer) */
+function renderSteps(it, sc) {
+  var variant = sc.cond || 'trap', stepped = variant === 'stepped';
+  var qs = (stepped ? it.steps : []).concat([it.final]);
+  var results = [], k = 0, stepStart = 0, stepFirst = null, sel = null;
+  begin({ id: it.id, kind: 'item', block: it.block, cond: variant, type: 'steps', domain: it.domain, tags: it.tags, thr: B.rapidMs(it), words: B.wordCount(it.prompt) });
+  frame('<div class="problem" id="prob">' + it.prompt + '</div><div id="stage"></div>', '');
+  watch(null);
+  function show() {
+    var q = qs[k], last = k === qs.length - 1;
+    sel = null; stepStart = since(); stepFirst = null;
+    var done = results.map(function (r, i) { return '<li>' + (r.skipped ? 'Step ' + (i + 1) + ': skipped' : 'Step ' + (i + 1) + ': answered') + '</li>'; }).join('');
+    $('#stage').innerHTML = (done ? '<ul class="donesteps">' + done + '</ul>' : '') +
+      '<div class="stepcard"><p class="stephead">' + (stepped ? (last ? 'Last step' : 'Step ' + (k + 1) + ' of ' + qs.length) : 'Choose the best answer') + '</p>' +
+      '<p class="stepq">' + q.q + '</p>' + optsHtml(q.options) + '</div>' +
+      '<div class="actions"><span></span><div class="right"><button class="btn btn-ghost" id="skip" type="button">I don’t know</button><button class="btn btn-primary" id="next" type="button" disabled>' + (last ? 'Next' : 'Next step') + '</button></div></div>';
+    bindOpts($('#stage'), function (i) { sel = i; if (stepFirst === null) stepFirst = since() - stepStart; act(false); $('#next').disabled = false; });
+    $('#next').addEventListener('click', function () { push(false); });
+    $('#skip').addEventListener('click', function () { push(true); });
+  }
+  function push(skipped) {
+    var q = qs[k], o = (!skipped && sel !== null) ? q.options[sel] : null;
+    results.push({ k: k + 1, final: k === qs.length - 1, sel: skipped ? null : sel, pick: o ? o.kind : null, correct: o ? o.kind === 'correct' : null, skipped: !!skipped,
+      ms: since() - stepStart, firstMs: stepFirst, thr: B.rapidMs({ prompt: q.q, options: q.options.map(function (x) { return x.t; }) }) });
+    if (k < qs.length - 1) { k++; show(); return; }
+    var fin = results[results.length - 1];
+    commit({ variant: variant, steps: results, answer: fin.sel, pick: fin.pick, correct: fin.correct, skipped: fin.skipped });
+  }
+  show();
+}
+
+/* Longer problem with chained parts */
+function renderProject(it, sc) {
+  var results = [], k = 0, ps = 0, pFirst = null, hintUsed = false, firstAct = null;
+  begin({ id: it.id, kind: 'item', block: it.block, cond: null, type: 'project', domain: it.domain, tags: it.tags, thr: B.rapidMs(it), words: B.wordCount(it.prompt) });
+  frame('<div class="problem">' + it.prompt + '</div><div id="stage"></div>', '');
+  function show() {
+    var p = it.parts[k], last = k === it.parts.length - 1;
+    ps = since(); pFirst = null; hintUsed = false;
+    var done = results.map(function (r, i) {
+      return '<li class="done"><b>' + it.parts[i].key + '.</b><span>' + it.parts[i].q + '</span><span class="pv">' + (r.skipped ? 'skipped' : esc(r.answer)) + '</span></li>';
+    }).join('');
+    $('#stage').innerHTML = (done ? '<ul class="parts">' + done + '</ul>' : '') +
+      '<div class="stepcard"><p class="stephead">Part ' + p.key + ' of ' + it.parts.length + '</p><p class="stepq">' + p.q + '</p>' +
+      '<div class="answer-row" style="border:0;padding:0;margin-top:10px"><label for="ans">Answer</label><input class="ans" id="ans" inputmode="decimal" autocomplete="off"></div>' +
+      '<p class="fb" id="fb"></p></div>' +
+      '<div class="actions"><div><button class="btn btn-nudge" id="stuck" type="button">I’m stuck — give me a nudge</button></div><div class="right"><button class="btn btn-ghost" id="skip" type="button">Skip this part</button><button class="btn btn-primary" id="next" type="button" disabled>' + (last ? 'Finish' : 'Next part') + '</button></div></div>';
+    var a = $('#ans');
+    a.addEventListener('input', function () {
+      act(true); if (pFirst === null) pFirst = since() - ps; $('#next').disabled = a.value.trim() === '';
+    });
+    a.addEventListener('paste', function (e) { cur.pastes++; var t = (e.clipboardData && e.clipboardData.getData('text')) || ''; cur.pastedChars += t.length; });
+    a.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !$('#next').disabled) { e.preventDefault(); $('#next').click(); } });
+    $('#stuck').addEventListener('click', function () { hintUsed = true; $('#fb').innerHTML = '<b>Nudge:</b> ' + p.hint; $('#stuck').disabled = true; $('#stuck').textContent = 'Nudge shown'; });
+    $('#next').addEventListener('click', function () { push(false); });
+    $('#skip').addEventListener('click', function () { push(true); });
+  }
+  function push(skipped) {
+    var p = it.parts[k], v = skipped ? '' : $('#ans').value.trim();
+    results.push({ key: p.key, answer: v === '' ? null : v, skipped: !!skipped || v === '', correct: v !== '' ? B.check({ type: 'num', accept: p.accept }, v) : null, hint: hintUsed, ms: since() - ps, firstMs: pFirst });
+    if (k < it.parts.length - 1) { k++; show(); return; }
+    var count = results.filter(function (r) { return r.correct; }).length;
+    commit({ parts: results, correct: count === results.length, partsCorrect: count });
+  }
+  show();
+}
+
+function renderExtras(sc) {
+  var items = sc.ids.map(B.byId), recs = {}, open = null, labels = { logic: 'A logic puzzle', math: 'A math puzzle', cs: 'A counting puzzle', science: 'A science puzzle' };
+  begin({ id: 'extras', kind: 'extras', words: 60 });
+  function draw() {
+    var cards = items.map(function (it) {
+      var r = recs[it.id], state = r ? (r.skipped ? 'Not now' : 'Done') : '';
+      return '<div class="xcard' + (r ? ' done' : '') + '"><span>' + (labels[it.domain] || 'A puzzle') + '</span>' +
+        (r ? '<span>' + state + '</span>' : '<button class="btn btn-ghost" data-id="' + it.id + '" type="button"' + (open ? ' disabled' : '') + '>Try this one</button>') + '</div>';
+    }).join('');
+    var panel = '';
+    if (open) {
+      var it = B.byId(open);
+      panel = '<div class="stepcard"><div class="problem">' + it.prompt + '</div>' + (it.type === 'mc' ? optsHtml(it.options) : '<div class="answer-row" style="border:0;padding:0"><label for="xa">Answer</label><input class="ans" id="xa" inputmode="decimal" autocomplete="off"></div>') +
+        '<div class="actions"><span></span><div class="right"><button class="btn btn-ghost" id="xno" type="button">Not now</button><button class="btn btn-primary" id="xsave" type="button" disabled>Save</button></div></div></div>';
+    }
+    frame('<h2>Required part finished</h2><p class="lede">These extra puzzles are optional and not graded. Do as many or as few as you like. Nobody is timing you. Press Continue when you are done.</p><div class="extras">' + cards + '</div>' + panel +
+      '<div class="actions"><span></span><div class="right"><button class="btn btn-primary" id="go" type="button">Continue</button></div></div>');
+    $$('.xcard button').forEach(function (b) {
+      b.addEventListener('click', function () { open = b.getAttribute('data-id'); recs[open] = null; recs.__t = since(); draw(); });
+    });
+    if (open) wire(recs.__t);
+    $('#go').addEventListener('click', function () {
+      var out = items.map(function (it) {
+        var r = recs[it.id]; if (r) return r;
+        if (open === it.id) return { id: it.id, opened: true, abandoned: true };
+        return { id: it.id, opened: false };
+      });
+      commit({ extras: out });
+    });
+  }
+  function wire(openedAt) {
+    var it = B.byId(open), sel = null, first = null, a = $('#xa'), sv = $('#xsave');
+    if (!sv) return;
+    function upd() { sv.disabled = it.type === 'mc' ? sel === null : a.value.trim() === ''; }
+    if (a) a.addEventListener('input', function () { if (first === null) first = since() - openedAt; upd(); });
+    else bindOpts($('.stepcard'), function (i) { sel = i; if (first === null) first = since() - openedAt; upd(); });
+    function done(skipped) {
+      var v = it.type === 'mc' ? sel : (a ? a.value.trim() : '');
+      recs[it.id] = { id: it.id, opened: true, skipped: skipped, answer: skipped ? null : v, correct: skipped ? null : B.check(it, v), ms: since() - openedAt, firstMs: first };
+      open = null; delete recs.__t; draw();
+    }
+    sv.addEventListener('click', function () { done(false); });
+    $('#xno').addEventListener('click', function () { done(true); });
+  }
+  draw();
+}
+
+function renderSurvey() {
+  var SV = B.SURVEY;
+  begin({ id: 'survey', kind: 'survey', words: 120 });
+  var head = '<tr><th></th>' + SV.scale.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr>';
+  var rows = SV.likert.map(function (q) {
+    return '<tr><td class="q" id="' + q[0] + 'q">' + esc(q[1]) + '</td>' + SV.scale.map(function (_, i) {
+      return '<td><input type="radio" name="' + q[0] + '" value="' + (i + 1) + '" aria-labelledby="' + q[0] + 'q" aria-label="' + esc(SV.scale[i]) + '"></td>';
+    }).join('') + '</tr>';
+  }).join('');
+  frame('<h2>Last part: a short survey</h2><p class="small">There are no right answers. Your teacher uses this to understand how to help.</p>' +
+    '<table class="likert"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>' +
+    '<p class="field-label">' + esc(SV.whyPrompt) + '</p><div class="why">' + SV.why.map(function (w) {
+      return '<label><input type="checkbox" value="' + w[0] + '"><span>' + esc(w[1]) + '</span></label>';
+    }).join('') + '</div>' +
+    '<label class="field-label" for="open">' + esc(SV.openPrompt) + '</label><textarea class="plain" id="open" rows="3"></textarea>' +
+    '<div class="actions"><span></span><div class="right"><button class="btn btn-primary" id="go" type="button">Finish</button></div></div>');
+  watch($('#open'));
+  $$('input', $('#card')).forEach(function (i) { i.addEventListener('change', function () { act(false); }); });
+  var boxes = $$('.why input');
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      var on = boxes.filter(function (x) { return x.checked; });
+      if (on.length > 3) { b.checked = false; toast('Pick up to three.'); }
+    });
+  });
+  $('#go').addEventListener('click', function () {
+    var likert = {}; SV.likert.forEach(function (q) { var c = $('input[name="' + q[0] + '"]:checked'); likert[q[0]] = c ? +c.value : null; });
+    S.survey = { likert: likert, why: boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), open: $('#open').value };
+    commit({});
+  });
+}
+
+/* ---------- results ---------- */
+function bankSig() { return hash(JSON.stringify(B.ITEMS.map(function (i) { return [i.id, i.accept, i.answer]; }))).toString(36); }
+function buildResult() {
+  var sum = S.records.reduce(function (a, r) { return a + (r.ms || 0); }, 0);
+  return { kind: 'start-diagnostic', v: 1, product: CFG.product, version: CFG.version, testId: S.testId, bankSig: bankSig(), student: S.student, session: S.session || '', form: S.form, len: S.len, blocks: S.blocks,
+    teacherMode: !!S.teacherMode, startedAt: S.startedAt, finishedAt: S.finishedAt, activeMs: sum, reloads: S.reloads, backAttempts: S.backAttempts,
+    device: S.device, records: S.records, survey: S.survey };
+}
+function fileName() {
+  var clean = function (s) { return String(s || '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase(); };
+  return ['start', clean(S.student.name), clean(S.student.code), S.form + (S.blocks ? '-' + S.blocks.toLowerCase() : '')].filter(Boolean).join('_') + '.json';
+}
+function b64url(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function makeCode(json) {
+  if (typeof CompressionStream === 'undefined') return Promise.resolve('SD0.' + b64url(new TextEncoder().encode(json)));
+  var cs = new CompressionStream('gzip'), w = cs.writable.getWriter(); w.write(new TextEncoder().encode(json)); w.close();
+  return new Response(cs.readable).arrayBuffer().then(function (b) { return 'SD1.' + b64url(b); });
+}
+function renderEnd() {
+  var res = buildResult(), json = JSON.stringify(res);
+  frame(band('', 'h1', 'All done, ' + esc(S.student.name), 22, 1, false) + '<div class="pad"><p class="lede">Thank you for working through it. Now save your results.</p>' +
+    '<div class="endbox"><p style="margin:0">' + esc(API && S.session ? CFG.submitHelp : CFG.submitHelpFile) + '</p><div class="row"><button class="btn btn-primary" id="dl" type="button">Download results file</button>' +
+    '<button class="btn btn-ghost" id="cp" type="button">Copy results code</button><button class="btn btn-ghost" id="resend" type="button" hidden>Try sending again</button></div><p class="small" id="msg" aria-live="polite" style="margin:10px 0 0"></p>' +
+    '<label class="field-label" for="codebox" style="margin-top:12px">Results code (select all and copy if the buttons do not work)</label><textarea id="codebox" readonly rows="3" style="width:100%;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace"></textarea></div>' +
+    '<div class="actions"><button class="btn btn-ghost" id="new" type="button">Start a new session on this device</button><span></span></div></div>', 'has-band');
+  var msg = $('#msg');
+  function saveFile() {
+    var name = fileName();
+    function fallback() {
+      var blob = new Blob([json], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); msg.textContent = 'Saved as ' + name + '. If nothing downloaded, use the results code below.';
+    }
+    var viaPage = window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null);
+    viaPage.then(function (d) {
+      if (!d) return fallback();
+      return d.save({ filename: name, data: json }).then(function () { msg.textContent = 'Saved as ' + name + '.'; }, function () { msg.textContent = 'Not saved. Use the results code below instead.'; });
+    }, fallback);
+  }
+  $('#dl').addEventListener('click', saveFile);
+  var box = $('#codebox');
+  makeCode(json).then(function (c) { box.value = c; });
+  box.addEventListener('focus', function () { box.select(); });
+  $('#cp').addEventListener('click', function () {
+    makeCode(json).then(function (c) {
+      box.value = c;
+      function manual() { box.focus(); box.select(); try { document.execCommand('copy'); msg.textContent = 'Code copied.'; } catch (e) { msg.textContent = 'Select the code below and copy it.'; } }
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(c).then(function () { msg.textContent = 'Code copied. Paste it where your teacher asked.'; }, manual);
+      manual();
+    });
+  });
+  var armed = false;
+  $('#new').addEventListener('click', function () {
+    var b = $('#new');
+    if (!armed) { armed = true; b.textContent = 'Tap again to confirm. Only do this if your results are saved or sent.'; return; }
+    store.del(KEY); renderWelcome();
+  });
+  if (API && S.session) {
+    var sendBtn = $('#resend');
+    var send = function () {
+      msg.textContent = 'Sending to your teacher…'; sendBtn.hidden = true;
+      fetch(API + '/submit/' + encodeURIComponent(S.session), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json }).then(function (r) {
+        if (r.ok) { S.submitted = true; save(); msg.textContent = 'Sent to your teacher. You can also download a copy.'; return; }
+        return r.json().catch(function () { return {}; }).then(function (e) { msg.textContent = (e.error || 'Could not send.') + ' Please download the file.'; sendBtn.hidden = false; });
+      }, function () { msg.textContent = 'Could not send (no connection?). Try again, or download the file.'; sendBtn.hidden = false; });
+    };
+    sendBtn.addEventListener('click', send);
+    if (S.submitted) msg.textContent = 'Sent to your teacher. You can also download a copy.'; else send();
+  }
+}
+
+/* ---------- dispatcher ---------- */
+function render() {
+  try {
+    if (S.finished) return renderEnd();
+    if (S.idx < 0) return renderInstructions();
+    if (S.idx >= S.seq.length) { S.finished = true; S.finishedAt = new Date().toISOString(); save(); return renderEnd(); }
+    var sc = S.seq[S.idx];
+    if (sc.kind === 'intro') return renderIntro(sc);
+    if (sc.kind === 'extras') return renderExtras(sc);
+    if (sc.kind === 'survey') return renderSurvey();
+    var it = B.byId(sc.id);
+    if (it.type === 'steps') return renderSteps(it, sc);
+    if (it.type === 'project') return renderProject(it, sc);
+    return renderSimple(it, sc);
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = '<main class="card"><h2>Something went wrong</h2><p>Your progress is saved. Reload this page to continue, and tell your teacher if it happens again.</p></main>';
+  }
+}
+
+/* ---------- start ---------- */
+history.pushState({ sd: 1 }, '', location.href);
+window.addEventListener('popstate', function () {
+  history.pushState({ sd: 1 }, '', location.href);
+  if (S && !S.finished && S.idx >= 0) { S.backAttempts++; save(); toast('Going back isn’t available. Keep going forward.'); }
+});
+if (P.get('reset') === '1') store.del(KEY);
+S = load();
+if (!S) renderWelcome();
+else if (S.finished) renderEnd();
+else renderResume();
+window.__sd = { get S() { return S; }, render: render, makeCode: makeCode };
+})();
+</script>
+</body>
+</html>

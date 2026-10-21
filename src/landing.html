@@ -1,0 +1,285 @@
+<title>tenSHion Diagnostic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
+<style>
+/* Layout: a graphite board hero with a taut cord that relaxes once on load, then editorial two-column sections (heading left, content right). */
+/*THEME*/
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
+a { color: var(--link); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 71rem; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+/* hero */
+.hero { background: var(--hero); color: var(--onhero); padding-block: clamp(2.5rem, 7vw, 5rem) 1.4rem; overflow: hidden; }
+.mark { filter: var(--chalk); margin: 0; font: 800 clamp(2.5rem, 13vw, 8.4rem)/0.95 var(--display); letter-spacing: -0.035em; font-variation-settings: "wdth" 100; animation: relax 1.9s cubic-bezier(.2,.7,.2,1) both; white-space: nowrap; }
+.mark .sh { color: var(--sh); }
+@keyframes relax { from { font-variation-settings: "wdth" 125; letter-spacing: -0.02em; } to { font-variation-settings: "wdth" 100; letter-spacing: -0.035em; } }
+.tag { margin: 1.1rem 0 0; font: 650 clamp(1.35rem, 3.2vw, 2.1rem)/1.2 var(--display); max-width: 24ch; text-wrap: balance; }
+.lede { margin: 1rem 0 0; max-width: 40rem; font-size: 1.15rem; opacity: 0.94; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+.btn { display: inline-block; font: 650 1rem/1 var(--display); padding: 0.95rem 1.25rem; border-radius: 6px; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.btn.primary { background: var(--cord); color: #241A14; }
+.btn.ghost { border-color: var(--onhero); color: var(--onhero); }
+.btn.solid { background: var(--act); color: var(--act-ink); }
+.btn.line { border-color: var(--rule); color: var(--ink); background: transparent; }
+.cord { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); height: 7.5rem; }
+.cord svg { position: absolute; inset: 0 0 auto 0; width: 100%; height: 6rem; overflow: visible; }
+.cord path { filter: var(--chalk); fill: none; stroke: var(--cord); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.anchor { position: absolute; top: calc(1.44rem - 9px); width: 18px; height: 18px; border-radius: 50%; background: var(--onhero); border: 4px solid var(--cord); }
+.cord path.hit { stroke: transparent; stroke-width: 44; filter: none; pointer-events: stroke; cursor: grab; touch-action: none; }
+.grip { position: absolute; left: 0; top: 0; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: var(--sh); border: 3px solid var(--onhero); cursor: grab; touch-action: none; will-change: transform; }
+.grip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.mark { cursor: grab; touch-action: pan-y; }
+.tn .mark { animation: none; }
+.anchor.l { left: 0; } .anchor.r { right: 0; }
+.cord small { position: absolute; bottom: 0; font: 600 0.9rem var(--display); opacity: 0.9; } .cord small.l { left: 0; } .cord small.r { right: 0; }
+
+/* sections */
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); }
+h2 { margin: 0; font: 750 clamp(1.5rem, 3vw, 2rem)/1.15 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+h3 { margin: 0; font: 700 1.2rem/1.2 var(--display); }
+.prose { max-width: 40rem; } .prose p { margin: 0 0 1em; } .prose p:last-child { margin-bottom: 0; }
+.rows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.rows li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1.4rem; border-top: 1px solid var(--rule); align-items: start; }
+.rows li:first-child { border-top: 0; padding-top: 0; }
+.rows svg { width: 9rem; height: 3.5rem; } .rows svg path, .rows svg line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.rows svg circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; } .rows svg .hot { stroke: var(--act); stroke-width: 4; } .rows svg .dash { stroke-dasharray: 3 6; } .rows svg .mute { stroke: var(--muted); stroke-width: 2; opacity: 0.55; } .rows svg circle.on { fill: var(--ink); } .rows svg circle.hot { fill: var(--act); stroke: none; } .rows svg path.hot { stroke: var(--act); stroke-width: 3.5; }
+.rows dl { margin: 0.5rem 0 0; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.3rem 1rem; } .rows dt { font: 650 0.9rem/1.6 var(--display); color: var(--muted); } .rows dd { margin: 0; }
+.terms { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2.2rem; }
+.terms div { min-width: 0; } .terms dt { font: 700 1.02rem/1.3 var(--display); margin-bottom: 0.2rem; } .terms dd { margin: 0; color: var(--muted); }
+.fair p { margin: 0 0 1em; max-width: 40rem; } .fair b { font-family: var(--display); font-weight: 700; }
+
+/* builder */
+.build { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: clamp(1rem, 3vw, 1.6rem); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fields label { display: block; font: 650 0.9rem var(--display); margin-bottom: 0.3rem; }
+.fields select, .fields input, .out input { width: 100%; font: 1rem var(--body); padding: 0.65rem 0.7rem; border-radius: 6px; border: 1.5px solid var(--rule); background: var(--field); color: var(--ink); }
+.fields .hint { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+.out { margin-top: 1.2rem; display: grid; gap: 0.6rem; }
+.out .row { display: flex; flex-wrap: wrap; gap: 0.6rem; } .out input { flex: 1 1 18rem; min-width: 0; font: 0.88rem ui-monospace, Menlo, Consolas, monospace; }
+.note { font-size: 0.92rem; color: var(--muted); margin: 0.9rem 0 0; }
+.links { margin: 1.8rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; } .links a { font: 650 1rem var(--display); } .links span { color: var(--muted); display: block; font-size: 0.94rem; }
+.pdfs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+/* versions */
+.ver { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.2rem; }
+.ver b { font: 800 clamp(2.2rem, 6vw, 3.4rem)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ver span { color: var(--muted); }
+.bump { margin: 1.2rem 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; max-width: 40rem; } .bump b { font: 700 1rem var(--display); font-variant-numeric: tabular-nums; }
+.log { margin: 1.6rem 0 0; max-width: 40rem; } .log h3 { display: flex; flex-wrap: wrap; gap: 0 0.8rem; align-items: baseline; } .log h3 span { font: 500 0.95rem var(--body); color: var(--muted); }
+.log ul { margin: 0.6rem 0 0; padding-left: 1.2rem; } .log li { margin-bottom: 0.3rem; }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.92rem; }
+
+@media (max-width: 760px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .rows li { grid-template-columns: minmax(0, 1fr); } .rows dl { grid-template-columns: minmax(0, 1fr); } .rows dt { margin-top: 0.4rem; }
+  .terms, .fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .mark { animation: none; } }
+</style>
+
+<!--DEFS-->
+<header class="hero dust">
+  <div class="wrap">
+    <h1 class="mark" aria-label="tenSHion Diagnostic"><span aria-hidden="true">ten<span class="sh">SH</span>ion</span></h1>
+    <p class="tag">Alleviate the tension between students and teachers.</p>
+    <p class="lede">Shows whether a student can't start, won't start, or doesn't know enough to start. Also flags students who rush or don't read.</p>
+    <div class="cta">
+      <a class="btn primary" href="#get">Get the diagnostic</a>
+      <a class="btn ghost" href="#why">What it is for</a>
+    </div>
+    <div class="cord" id="cordbox">
+      <svg id="cordsvg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="cord" d="M 0 24 Q 500 116 1000 24"/><path id="cordhit" class="hit" d="M 0 24 Q 500 116 1000 24"/></svg>
+      <i class="anchor l" aria-hidden="true"></i><i class="anchor r" aria-hidden="true"></i>
+      <button class="grip" id="grip" type="button" aria-label="Pull the cord. Use the arrow keys, or drag with a mouse or finger."></button>
+      <small class="l" aria-hidden="true">Student</small><small class="r" aria-hidden="true">Teacher</small>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="why"><div class="wrap cols">
+  <h2>What it is for</h2>
+  <div class="prose">
+    <p>When a student won't start, we usually add pressure. That helps if the problem is willingness. It backfires if the problem is fear or missing knowledge.</p>
+    <p>The test records how each student begins, how long they stay, and how they respond when the same task is framed differently. The viewer gives each student a starting hypothesis with its evidence, and compares your class across conditions.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap cols">
+  <h2>Four things a stalled student can look like</h2>
+  <ul class="rows">
+    <li>
+      <svg viewBox="0 0 144 56" aria-hidden="true"><path d="M20 28C34 28 40 12 30 10C18 8 20 40 40 38C52 36 50 26 44 26"/><path class="hot" d="M72 40H88V28H104V16"/><path d="M104 16H116V28H130"/><circle cx="14" cy="28" r="6"/><circle cx="130" cy="28" r="6"/></svg>
+      <div><h3>Can't start</h3>
+        <dl><dt>What you see</dt><dd>Stalls on open problems, then works once given a first step.</dd>
+        <dt>What to try</dt><dd>Offer an entry point: a first step or a smaller case.</dd></dl></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 144 56" aria-hidden="true"><path d="M20 28H44C62 28 70 12 90 12H124"/><path class="dash" d="M44 28C62 28 70 44 90 44H110"/><line x1="114" y1="36" x2="114" y2="52"/><circle class="hot" cx="44" cy="28" r="4"/><circle class="on" cx="130" cy="12" r="6"/><circle cx="14" cy="28" r="6"/></svg>
+      <div><h3>Chooses not to start</h3>
+        <dl><dt>What you see</dt><dd>Starts some tasks but not others, depending on stakes, context or subject.</dd>
+        <dt>What to try</dt><dd>Talk about why the work matters. Offer a choice of context.</dd></dl></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 144 56" aria-hidden="true"><path d="M14 48H38V38H60"/><path class="hot dash" d="M60 38H84V26"/><path d="M84 26H104V14H130"/><circle cx="14" cy="48" r="6"/><circle cx="130" cy="14" r="6"/></svg>
+      <div><h3>Missing prerequisite knowledge</h3>
+        <dl><dt>What you see</dt><dd>Misses the basic floor questions despite real effort.</dd>
+        <dt>What to try</dt><dd>Reteach the skill first.</dd></dl></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 144 56" aria-hidden="true"><path class="mute" d="M34 8H112M34 17H98M34 26H108"/><path d="M20 44H124"/><path class="hot" d="M62 37L69 44L62 51M78 37L85 44L78 51"/><circle cx="14" cy="44" r="6"/><circle cx="130" cy="44" r="6"/></svg>
+      <div><h3>Not reading, or rushing</h3>
+        <dl><dt>What you see</dt><dd>Fails reading checks, or answers faster than anyone could read.</dd>
+        <dt>What to try</dt><dd>Treat their other results as provisional. Retest or talk first.</dd></dl></div>
+    </li>
+  </ul>
+</div></section>
+
+<section><div class="wrap cols">
+  <h2>How it is built</h2>
+  <dl class="terms">
+    <div><dt>Forward only</dt><dd>No going back. A refresh resumes the same screen.</dd></div>
+    <div><dt>Same task, different start</dt><dd>The same problem, open or with a first step given.</dd></div>
+    <div><dt>Stakes banners</dt><dd>Not graded, or your teacher will read it. Shows whether stakes change who starts.</dd></div>
+    <div><dt>Skipped-step answers</dt><dd>Multi-step problems, answer-only and guided. Wrong options match the skipped step.</dd></div>
+    <div><dt>Floor questions</dt><dd>Basic prerequisites. Separate "doesn't know" from "didn't try".</dd></div>
+    <div><dt>Reading checks</dt><dd>Three checks, early, middle and late, plus a reading-speed timing check.</dd></div>
+    <div><dt>Reasoning and a chained problem</dt><dd>Deduction problems and one chained multi-part problem.</dd></div>
+    <div><dt>Beyond math</dt><dd>Other-subject items and a retry-and-hint ladder, to see persistence.</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="wrap cols">
+  <h2>Using it fairly</h2>
+  <div class="fair">
+    <p><b>Treat each label as a hunch, not a verdict.</b> A student sees only a few items per condition, so one result can be noise. Patterns across the whole class are more reliable.</p>
+    <p><b>Say what is recorded.</b> The first screen tells students you can see their answers, their timing and what they type. Leave that line in.</p>
+    <p><b>Try it on one class first.</b> The cutoffs that sort students into patterns are reasoned guesses, not yet tested on real students. Check them against what you already know about your class.</p>
+  </div>
+</div></section>
+
+<section id="get"><div class="wrap cols">
+  <h2>Get the diagnostic</h2>
+  <div>
+    <div class="build">
+      <div class="fields">
+        <div><label for="f-form">Form</label>
+          <select id="f-form"><option value="">Assign automatically (A or B)</option><option value="A">Form A</option><option value="B">Form B</option></select>
+          <div class="hint">Automatic uses both forms across a class.</div></div>
+        <div><label for="f-len">Length</label>
+          <select id="f-len"><option value="">Full, about 60 minutes</option><option value="short">Short, about 25 minutes</option></select></div>
+        <div><label for="f-sit">Sitting</label>
+          <select id="f-sit"><option value="">Whole test in one go</option><option value="ABC">Sitting 1 of 3: starts and stakes</option><option value="DGKH">Sitting 2 of 3: choice, steps, reasoning</option><option value="FEXS">Sitting 3 of 3: other subjects, persistence, survey</option></select></div>
+        <div><label for="f-class">Class label</label>
+          <input id="f-class" maxlength="12" autocomplete="off" placeholder="P4">
+          <div class="hint">Letters and numbers only.</div></div>
+      </div>
+      <div class="out">
+        <label for="f-url" style="font:650 0.9rem var(--display)">Student link</label>
+        <div class="row"><input id="f-url" readonly><button class="btn solid" id="f-copy" type="button">Copy link</button><a class="btn line" id="f-open" href="#" target="_blank" rel="noopener">Open it</a></div>
+        <p class="note" id="f-msg" aria-live="polite">__SHARE_NOTE__</p>
+      </div>
+    </div>
+    <ul class="links">
+      <li><a id="l-view" href="#" target="_blank" rel="noopener">Results viewer</a><span>Create session codes and see results. Try the sample class first.</span></li>
+      <li><a id="l-prev" href="#" target="_blank" rel="noopener">Preview as a teacher</a><span>Jump to any screen. Not for students.</span></li>
+      <li><div class="pdfs"><a href="booklet-formA.pdf" target="_blank" rel="noopener">Print booklet, Form A</a><a href="booklet-formB.pdf" target="_blank" rel="noopener">Print booklet, Form B</a><a href="booklet-key.pdf" target="_blank" rel="noopener">Teacher answer key</a></div><span>Paper can't enforce forward-only or record timing.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="versions"><div class="wrap cols">
+  <h2>Version</h2>
+  <div>
+    <div class="ver"><b id="v-now">2.0.0</b><span>Released October 20, 2026</span></div>
+    <ul class="bump">
+      <li><b>2.0.0</b> Scoring or item meaning changes. Don't pool results.</li>
+      <li><b>1.1.0</b> Items or screens added.</li>
+      <li><b>1.0.x</b> Wording, layout, fixes.</li>
+    </ul>
+    <p class="prose" style="margin:0">Results carry their version. The viewer warns when major versions are mixed.</p>
+    <div class="log">
+      <h3>2.0.0 <span>October 20, 2026</span></h3>
+      <ul>
+        <li>Removed the "counts toward participation" banner: the test carries no credit. Stakes are now two levels, not graded and teacher reads it, three problems each per form.</li>
+        <li>Added session codes: students send results straight to the viewer. Pulling the cord and wordmark is interactive.</li>
+        <li>Results from 1.x used three stakes levels. Don't pool them with 2.x.</li>
+      </ul>
+    </div>
+    <div class="log">
+      <h3>1.0.2 <span>October 20, 2026</span></h3>
+      <ul>
+        <li>New "Eraser dust" palette and animated logos, shared by every page.</li>
+        <li>Items, scoring and results files unchanged.</li>
+      </ul>
+    </div>
+    <div class="log">
+      <h3>1.0.1 <span>October 20, 2026</span></h3>
+      <ul>
+        <li>Progress is now a cord that gains slack. Viewer header shows one bead per student.</li>
+      </ul>
+    </div>
+    <div class="log">
+      <h3>1.0.0 <span>October 20, 2026</span></h3>
+      <ul>
+        <li>First release: test, viewer and printable booklets.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">tenSHion Diagnostic v<span id="v-foot">2.0.0</span></div></footer>
+
+<!--TENSION-->
+<script>
+(function () {
+  // Set per build from site.json. Relative paths resolve against this page, so a self-hosted folder works as is.
+  var abs = function (u) { try { return new URL(u, location.href).href; } catch (e) { return u; } };
+  var TEST = abs('__TEST_URL__');
+  var VIEWER = abs('__VIEWER_URL__');
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Student link builder: options travel in the #hash because hosted pages drop ?query strings.
+  function link() {
+    var t = [], f = $('f-form').value, l = $('f-len').value, s = $('f-sit').value, c = $('f-class').value.replace(/[^A-Za-z0-9]/g, '');
+    if (f) t.push('form-' + f); if (l) t.push('len-' + l); if (s) t.push('blocks-' + s); if (c) t.push('class-' + c);
+    return TEST + (t.length ? '#' + t.join('_') : '');
+  }
+  function refresh() { var u = link(); $('f-url').value = u; $('f-open').href = u; }
+  ['f-form', 'f-len', 'f-sit', 'f-class'].forEach(function (id) { $(id).addEventListener('input', refresh); });
+  $('f-url').addEventListener('focus', function () { this.select(); });
+  $('f-copy').addEventListener('click', function () {
+    var u = $('f-url').value, m = $('f-msg');
+    function manual() { $('f-url').focus(); $('f-url').select(); m.textContent = 'Press Ctrl+C or Cmd+C to copy the selected link.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { m.textContent = 'Link copied.'; }, manual); else manual();
+  });
+  $('l-view').href = VIEWER; $('l-prev').href = TEST + '#teacher';
+  refresh();
+
+  // The cord starts taut and relaxes on load. Drag the cord, its bead or the wordmark; let go and it swings back.
+  // The wordmark stretches on the pulled side and bunches on the other, then swings with the cord.
+  var T = window.Tension, svg = $('cordsvg'), box = $('cordbox'), grip = $('grip'), mark = document.querySelector('.mark');
+  if (T && svg) {
+    document.documentElement.classList.add('tn');
+    var inner = mark.querySelector('[aria-hidden]') || mark;
+    var rig = T.rig({
+      svg: svg, path: $('cord'), hit: $('cordhit'), A: { x: 0, y: 24 }, B: { x: 1000, y: 24 }, rest: { x: 500, y: 116 }, reach: { x: 420, y: 70 },
+      start: { x: 0, y: -92 }, sw: 5, hint: true, key: grip,
+      letters: [T.letters(inner)],
+      grabs: [{ el: $('cordhit'), mode: 'abs' }, { el: grip, mode: 'abs' }, { el: mark, mode: 'rel' }],
+      onPaint: function (c, n, m) {
+        var r = svg.getBoundingClientRect(), b = box.getBoundingClientRect();
+        grip.style.transform = 'translate(' + (r.left - b.left + m.x * r.width / 1000 - 12).toFixed(1) + 'px,' + (r.top - b.top + m.y * r.height / 100 - 12).toFixed(1) + 'px)';
+      }
+    });
+    if (window.ResizeObserver) new ResizeObserver(function () { rig.paint(); }).observe(box);
+  }
+})();
+</script>

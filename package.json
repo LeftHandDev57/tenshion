@@ -1,0 +1,26 @@
+{
+  "name": "tenshion-diagnostic",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A forward-only diagnostic that shows whether a student can't start, won't start, or doesn't yet know enough to start.",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "node tests/check-bank.mjs && node tests/analysis-test.mjs",
+    "sim": "node tests/sim.mjs",
+    "sample": "node tests/make-sample.mjs && python3 build.py",
+    "behavior": "node tests/behavior.mjs",
+    "pdfs": "node tests/pdfs.mjs",
+    "logo": "python3 tools/make_logo.py",
+    "test": "python3 build.py && node tests/check-bank.mjs && node tests/sim.mjs && node tests/analysis-test.mjs && node tests/behavior.mjs && node tests/tension.mjs && node tests/api.mjs && node tests/session-e2e.mjs",
+    "release": "python3 build.py && node tests/pdfs.mjs",
+    "api": "node tests/api.mjs",
+    "e2e": "node tests/session-e2e.mjs",
+    "dev": "python3 build.py && wrangler dev",
+    "deploy": "python3 build.py && wrangler deploy",
+    "db:init": "wrangler d1 migrations apply tenshion --remote",
+    "tension": "node tests/tension.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

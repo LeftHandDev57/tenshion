@@ -1,0 +1,42 @@
+/* tenSHion theme: Eraser dust.
+   Light mode is a dusty desk: warm paper, graphite text. Dark mode is the board itself: warm graphite with chalk-white text.
+   Chalk colors (cord, SH, nudge) are pale and powdery for use on the board. The pigment versions (act, s1..s4) are the same
+   hues, deeper, for use on light paper. Edit here; build.py injects this into every page. */
+:root {
+  --paper: #E6E4DF; --sheet: #F4F3EF; --ink: #292826; --muted: #65625B; --rule: #CCC9C2; --grid: #DAD7D0; --note: #EBE9E3; --seg: #CFCCC5; --field: #FBFAF8;
+  --hero: #363532; --onhero: #EEEBE2; --cord: #E3A67F; --sh: #E6B3AB;
+  --act: #A4503A; --act-ink: #FFFFFF; --nudge: #E6CF84; --nudge-ink: #2B2510; --good: #3A7652; --focus: #A4503A; --link: #94452F; --warn: #EFE3B6;
+  --s1: #5B86A8; --s2: #B25A3C; --s3: #5C966F; --s4: #A8842A; --neutral: #8A8982;
+  --c1: #8DB4D3; --c2: #E8957A; --c3: #92C9A0; --c4: #DDBD62; --cn: #A4A29A; /* chalk versions of the pattern colors, for beads on the board */
+  --display: "Archivo", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --body: "Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
+  --chalk: url(#chalk);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1F1E1C; --sheet: #2B2A27; --ink: #ECEAE1; --muted: #ABA89F; --rule: #42403B; --grid: #36342F; --note: #34322E; --seg: #46443F; --field: #1F1E1C;
+    --act: #E3A67F; --act-ink: #241A14; --good: #92C9A0; --focus: #E3A67F; --link: #E3A67F; --warn: #4A3F1A;
+    --s1: #8DB4D3; --s2: #E8957A; --s3: #92C9A0; --s4: #DDBD62; --neutral: #A4A29A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1F1E1C; --sheet: #2B2A27; --ink: #ECEAE1; --muted: #ABA89F; --rule: #42403B; --grid: #36342F; --note: #34322E; --seg: #46443F; --field: #1F1E1C;
+  --act: #E3A67F; --act-ink: #241A14; --good: #92C9A0; --focus: #E3A67F; --link: #E3A67F; --warn: #4A3F1A;
+  --s1: #8DB4D3; --s2: #E8957A; --s3: #92C9A0; --s4: #DDBD62; --neutral: #A4A29A; color-scheme: dark;
+}
+/* chalk dust: grain and haze over a dark band, and a rough chalked edge on big type and cords */
+.dust { position: relative; isolation: isolate; }
+.dust::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.22;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 .96  0 0 0 1.2 -.5'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(120% 90% at 18% 8%, rgba(255,255,255,.2) 0, rgba(255,255,255,0) 60%),
+    radial-gradient(90% 70% at 92% 100%, rgba(255,255,255,.13) 0, rgba(255,255,255,0) 65%);
+}
+.chalked { filter: var(--chalk); }
+
+/* tension.js: wordmark letters that stretch and bunch, and the cursor while a cord is held */
+.tl { display: inline-block; white-space: pre; font-variation-settings: "wdth" 100; }
+html.pulling, html.pulling * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
